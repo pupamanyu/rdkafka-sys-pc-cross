@@ -67,7 +67,11 @@
  */
 #if !defined(__FreeBSD__) && !defined(__OpenBSD__)
 /* alloca(3) is in stdlib on FreeBSD */
+#ifdef __FreeBSD__
+#include <stdlib.h>
+#else
 #include <alloca.h>
+#endif /* __FreeBSD__ pc-cross */
 #endif
 
 #define rd_alloca(N) alloca(N)
