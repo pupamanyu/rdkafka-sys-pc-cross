@@ -41,9 +41,11 @@
 #endif
 
 #define __need_IOV_MAX
+#ifndef __FreeBSD__
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L /* for timespec on solaris */
 #endif
+#endif /* __FreeBSD__ pc-cross */
 #endif
 
 #include <stdio.h>
